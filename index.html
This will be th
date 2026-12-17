@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6558df">
+<title>StudyOS — Learn. Play. Grow.</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#f7f7fc;
+ color:#24243a;
+}
+header{
+ background:#fff;
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 2px 15px #00000008;
+}
+.logo{font-size:25px;font-weight:800;color:#6558df}
+nav a{
+ text-decoration:none;color:#555;
+ margin-left:18px;font-size:14px;
+}
+.hero{
+ margin:25px auto;
+ width:90%;
+ max-width:1100px;
+ padding:55px 35px;
+ border-radius:25px;
+ background:linear-gradient(120deg,#6558df,#9385f5);
+ color:white;
+}
+.hero h1{font-size:clamp(32px,6vw,55px);margin-bottom:15px}
+.hero p{font-size:17px;line-height:1.6;max-width:550px}
+.btn{
+ display:inline-block;
+ margin-top:23px;
+ padding:13px 23px;
+ border-radius:12px;
+ background:white;
+ color:#6558df;
+ font-weight:bold;
+ text-decoration:none;
+ border:0;
+ cursor:pointer;
+}
+section{
+ width:90%;max-width:1100px;
+ margin:40px auto;
+}
+h2{font-size:25px;margin-bottom:18px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:16px;
+}
+.card{
+ background:white;
+ padding:23px;
+ border-radius:18px;
+ border:1px solid #eeeef5;
+ box-shadow:0 5px 20px #25255008;
+}
+.card .emoji{font-size:35px}
+.card h3{margin:13px 0 8px}
+.card p{font-size:14px;color:#777;line-height:1.5}
+.card button{
+ margin-top:16px;padding:10px 15px;
+ background:#eeeefe;color:#6558df;
+ border:0;border-radius:10px;
+ font-weight:bold;cursor:pointer;
+}
+.banner{
+ background:#eae8ff;
+ padding:25px;border-radius:18px;
+ line-height:1.7;
+}
+footer{
+ text-align:center;padding:30px 15px;
+ color:#888;font-size:13px;
+}
+.lang{
+ background:#eeeefe;color:#6558df;
+ border:0;padding:9px 12px;
+ border-radius:9px;font-weight:bold;
+}
+#message{
+ margin-top:15px;padding:15px;
+ background:#e9f8ef;border-radius:12px;
+ color:#176c43;display:none;
+}
+@media(max-width:550px){
+ header{padding:15px 5%}
+ nav a{margin-left:8px;font-size:12px}
+ .hero{padding:38px 23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">✦ StudyOS</div>
+ <nav>
+  <a href="#subjects">Subjects</a>
+  <a href="#about">About</a>
+  <button class="lang" onclick="toggleLanguage()" id="langBtn">മലയാളം</button>
+ </nav>
+</header>
+
+<div class="hero">
+ <h1 id="heroTitle">Learning is an adventure! 🚀</h1>
+ <p id="heroText">
+  Discover, practise and grow every day.
+  Learning for Kerala school students,
+  made simple and fun.
+ </p>
+ <a href="#subjects" class="btn" id="startBtn">Start Learning →</a>
+</div>
+
+<section id="subjects">
+ <h2 id="subjectTitle">Explore Your Subjects 📚</h2>
+
+ <div class="grid">
+
+  <div class="card">
+   <div class="emoji">🔢</div>
+   <h3 id="mathTitle">Mathematics</h3>
+   <p id="mathText">Numbers, patterns and fun problems.</p>
+   <button onclick="startLesson('math')" id="mathBtn">Explore →</button>
+  </div>
+
+  <div class="card">
+   <div class="emoji">📖</div>
+   <h3 id="englishTitle">English</h3>
+   <p id="englishText">Discover words and improve reading.</p>
+   <button onclick="startLesson('english')" id="englishBtn">Explore →</button>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🌼</div>
+   <h3 id="malTitle">Malayalam</h3>
+   <p id="malText">വായിക്കാം, പഠിക്കാം, വളരാം.</p>
+   <button onclick="startLesson('mal')" id="malBtn">Explore →</button>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🌱</div>
+   <h3 id="evsTitle">Environmental Studies</h3>
+   <p id="evsText">Explore plants, animals and our world.</p>
+   <button onclick="startLesson('evs')" id="evsBtn">Explore →</button>
+  </div>
+
+ </div>
+ <div id="message"></div>
+</section>
+
+<section id="about">
+ <div class="banner">
+  <h2 id="aboutTitle">A little learning every day ❤️</h2>
+  <p id="aboutText">
+   StudyOS helps young learners practise at their own pace.
+   Learn something new, answer questions and celebrate progress.
+  </p>
+ </div>
+</section>
+
+<footer>
+ <p>✦ StudyOS — Learn. Play. Grow.</p>
+ <p>Designed for curious minds in Kerala.</p>
+ <p>Class 3 prototype · Version 0.1</p>
+</footer>
+
+<script>
+let malayalam=false;
+
+const translations={
+ heroTitle:"പഠനം ഒരു മനോഹരമായ യാത്രയാണ്! 🚀",
+ heroText:"എല്ലാ ദിവസവും പുതിയ കാര്യങ്ങൾ പഠിക്കാം. പഠിക്കാം, പരിശീലിക്കാം, വളരാം.",
+ startBtn:"പഠനം തുടങ്ങാം →",
+ subjectTitle:"വിഷയങ്ങൾ തിരഞ്ഞെടുക്കാം 📚",
+ mathTitle:"ഗണിതം",
+ mathText:"സംഖ്യകളും കണക്കുകളും പഠിക്കാം.",
+ englishTitle:"ഇംഗ്ലീഷ്",
+ englishText:"പുതിയ വാക്കുകളും വായനയും പഠിക്കാം.",
+ malTitle:"മലയാളം",
+ malText:"വായിക്കാം, പഠിക്കാം, വളരാം.",
+ evsTitle:"പരിസരപഠനം",
+ evsText:"സസ്യങ്ങളെയും മൃഗങ്ങളെയും അറിയാം.",
+ aboutTitle:"ദിവസവും കുറച്ച് പഠിക്കാം ❤️",
+ aboutText:"സ്വന്തം വേഗത്തിൽ പഠിക്കാനും പരിശീലിക്കാനും StudyOS സഹായിക്കുന്നു."
+};
+
+const english={
+ heroTitle:"Learning is an adventure! 🚀",
+ heroText:"Discover, practise and grow every day. Learning for Kerala school students, made simple and fun.",
+ startBtn:"Start Learning →",
+ subjectTitle:"Explore Your Subjects 📚",
+ mathTitle:"Mathematics",
+ mathText:"Numbers, patterns and fun problems.",
+ englishTitle:"English",
+ englishText:"Discover words and improve reading.",
+ malTitle:"Malayalam",
+ malText:"വായിക്കാം, പഠിക്കാം, വളരാം.",
+ evsTitle:"Environmental Studies",
+ evsText:"Explore plants, animals and our world.",
+ aboutTitle:"A little learning every day ❤️",
+ aboutText:"StudyOS helps young learners practise at their own pace. Learn something new, answer questions and celebrate progress."
+};
+
+function toggleLanguage(){
+ malayalam=!malayalam;
+ let data=malayalam?translations:english;
+ for(let id in data){
+  document.getElementById(id).textContent=data[id];
+ }
+ document.getElementById("langBtn").textContent=
+ malayalam?"English":"മലയാളം";
+ document.documentElement.lang=malayalam?"ml":"en";
+}
+
+function startLesson(subject){
+ let names={
+  math:"Mathematics",
+  english:"English",
+  mal:"Malayalam",
+  evs:"Environmental Studies"
+ };
+ let mlNames={
+  math:"ഗണിതം",
+  english:"ഇംഗ്ലീഷ്",
+  mal:"മലയാളം",
+  evs:"പരിസരപഠനം"
+ };
+ let message=document.getElementById("message");
+ message.style.display="block";
+ message.textContent=malayalam?
+  mlNames[subject]+" — പഠന പ്രവർത്തനങ്ങൾ ഉടൻ വരുന്നു!":
+  names[subject]+" — Learning activities coming soon!";
+ message.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+</script>
+
+</body>
+</html>
