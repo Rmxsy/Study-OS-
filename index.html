@@ -3,249 +3,247 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#6558df">
-<title>StudyOS — Learn. Play. Grow.</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7562df">
+<title>StudyOS | Learn. Play. Grow.</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:Arial,sans-serif;
- background:#f7f7fc;
- color:#24243a;
-}
-header{
- background:#fff;
- padding:18px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- box-shadow:0 2px 15px #00000008;
-}
-.logo{font-size:25px;font-weight:800;color:#6558df}
-nav a{
- text-decoration:none;color:#555;
- margin-left:18px;font-size:14px;
-}
-.hero{
- margin:25px auto;
- width:90%;
- max-width:1100px;
- padding:55px 35px;
- border-radius:25px;
- background:linear-gradient(120deg,#6558df,#9385f5);
- color:white;
-}
-.hero h1{font-size:clamp(32px,6vw,55px);margin-bottom:15px}
-.hero p{font-size:17px;line-height:1.6;max-width:550px}
-.btn{
- display:inline-block;
- margin-top:23px;
- padding:13px 23px;
- border-radius:12px;
- background:white;
- color:#6558df;
- font-weight:bold;
- text-decoration:none;
- border:0;
- cursor:pointer;
-}
-section{
- width:90%;max-width:1100px;
- margin:40px auto;
-}
-h2{font-size:25px;margin-bottom:18px}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:16px;
-}
-.card{
- background:white;
- padding:23px;
- border-radius:18px;
- border:1px solid #eeeef5;
- box-shadow:0 5px 20px #25255008;
-}
-.card .emoji{font-size:35px}
-.card h3{margin:13px 0 8px}
-.card p{font-size:14px;color:#777;line-height:1.5}
-.card button{
- margin-top:16px;padding:10px 15px;
- background:#eeeefe;color:#6558df;
- border:0;border-radius:10px;
- font-weight:bold;cursor:pointer;
-}
-.banner{
- background:#eae8ff;
- padding:25px;border-radius:18px;
- line-height:1.7;
-}
-footer{
- text-align:center;padding:30px 15px;
- color:#888;font-size:13px;
-}
-.lang{
- background:#eeeefe;color:#6558df;
- border:0;padding:9px 12px;
- border-radius:9px;font-weight:bold;
-}
-#message{
- margin-top:15px;padding:15px;
- background:#e9f8ef;border-radius:12px;
- color:#176c43;display:none;
-}
-@media(max-width:550px){
- header{padding:15px 5%}
- nav a{margin-left:8px;font-size:12px}
- .hero{padding:38px 23px}
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f6fc;color:#29263b}
+header{background:#fff;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #2221;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:#7562df}
+button{border:0;border-radius:13px;padding:13px 17px;font-weight:bold;cursor:pointer;font-size:15px}
+.lang{background:#eeeaff;color:#6554c7}
+main{max-width:850px;margin:auto;padding:22px 16px 50px}
+.hero{background:linear-gradient(135deg,#7664e8,#9b83ed);color:white;padding:27px 23px;border-radius:23px;margin:10px 0 22px}
+.hero h1{font-size:29px;margin:8px 0}
+.hero p{line-height:1.6}
+.tag{background:#ffffff30;padding:7px 12px;border-radius:30px;font-size:12px}
+.profile{background:white;border-radius:18px;padding:17px;margin-bottom:22px;display:flex;align-items:center;gap:14px}
+.avatar{font-size:35px;background:#fff0d9;padding:12px;border-radius:15px}
+.muted{color:#858196;font-size:13px}
+.section-title{font-size:20px;margin:25px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:white;border-radius:18px;padding:18px;box-shadow:0 3px 15px #2720440c}
+.card .emoji{font-size:32px}
+.card h3{margin:10px 0 5px;font-size:17px}
+.card p{font-size:13px;color:#777386;line-height:1.5}
+.card button{width:100%;background:#eeeaff;color:#6554c7;margin-top:9px}
+.progress{height:9px;background:#eeeaf8;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:20%;background:#7562df}
+.wide{background:white;border-radius:18px;padding:18px;margin-top:17px}
+.primary{background:#7562df;color:white}
+.quiz{background:white;border-radius:20px;padding:20px;margin-top:18px}
+.answer{display:block;width:100%;text-align:left;margin:9px 0;background:#f2f0fa;color:#343047}
+.answer:active{transform:scale(.98)}
+#feedback{font-weight:bold;margin-top:14px}
+nav{display:flex;justify-content:space-around;background:white;padding:13px 4px;position:fixed;bottom:0;left:0;width:100%;box-shadow:0 -3px 15px #2221;z-index:5}
+nav button{background:transparent;color:#7562df;font-size:12px;padding:7px}
+.hidden{display:none}
+footer{text-align:center;color:#999;font-size:12px;padding:25px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:36px}}
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">✦ StudyOS</div>
- <nav>
-  <a href="#subjects">Subjects</a>
-  <a href="#about">About</a>
-  <button class="lang" onclick="toggleLanguage()" id="langBtn">മലയാളം</button>
- </nav>
+ <button class="lang" onclick="toggleLang()" id="langBtn">മലയാളം</button>
 </header>
 
-<div class="hero">
- <h1 id="heroTitle">Learning is an adventure! 🚀</h1>
- <p id="heroText">
-  Discover, practise and grow every day.
-  Learning for Kerala school students,
-  made simple and fun.
- </p>
- <a href="#subjects" class="btn" id="startBtn">Start Learning →</a>
-</div>
+<main>
+<section id="home">
+ <div class="hero">
+  <span class="tag">CLASS 3 · KERALA SYLLABUS</span>
+  <h1 id="welcome">Hello, Little Learner! 👋</h1>
+  <p id="welcomeText">Your fun learning journey starts here. Learn something new every day!</p>
+  <button class="primary" onclick="showPage('lessons')" style="background:white;color:#705bd0">Start Learning →</button>
+ </div>
 
-<section id="subjects">
- <h2 id="subjectTitle">Explore Your Subjects 📚</h2>
+ <div class="profile">
+  <div class="avatar">🧒</div>
+  <div style="flex:1">
+   <b id="studentName">My Learning Space</b>
+   <div class="muted" id="classText">Class 3 · Kerala</div>
+  </div>
+  <span style="font-size:25px">🌟</span>
+ </div>
 
+ <h2 class="section-title" id="subjectsTitle">Explore Subjects 📚</h2>
  <div class="grid">
-
-  <div class="card">
-   <div class="emoji">🔢</div>
-   <h3 id="mathTitle">Mathematics</h3>
-   <p id="mathText">Numbers, patterns and fun problems.</p>
-   <button onclick="startLesson('math')" id="mathBtn">Explore →</button>
-  </div>
-
-  <div class="card">
-   <div class="emoji">📖</div>
-   <h3 id="englishTitle">English</h3>
-   <p id="englishText">Discover words and improve reading.</p>
-   <button onclick="startLesson('english')" id="englishBtn">Explore →</button>
-  </div>
-
-  <div class="card">
-   <div class="emoji">🌼</div>
-   <h3 id="malTitle">Malayalam</h3>
-   <p id="malText">വായിക്കാം, പഠിക്കാം, വളരാം.</p>
-   <button onclick="startLesson('mal')" id="malBtn">Explore →</button>
-  </div>
-
-  <div class="card">
-   <div class="emoji">🌱</div>
-   <h3 id="evsTitle">Environmental Studies</h3>
-   <p id="evsText">Explore plants, animals and our world.</p>
-   <button onclick="startLesson('evs')" id="evsBtn">Explore →</button>
-  </div>
-
+  <div class="card"><div class="emoji">📖</div><h3>English</h3><p>Read, learn and discover words.</p><button onclick="startQuiz('english')">Explore →</button></div>
+  <div class="card"><div class="emoji">🌺</div><h3>മലയാളം</h3><p>വായിക്കാം, എഴുതാം, പഠിക്കാം.</p><button onclick="startQuiz('malayalam')">പഠിക്കാം →</button></div>
+  <div class="card"><div class="emoji">🔢</div><h3>Mathematics</h3><p>Numbers, patterns and puzzles.</p><button onclick="startQuiz('math')">Explore →</button></div>
+  <div class="card"><div class="emoji">🌍</div><h3>EVS</h3><p>Explore nature and our world.</p><button onclick="startQuiz('evs')">Explore →</button></div>
  </div>
- <div id="message"></div>
-</section>
 
-<section id="about">
- <div class="banner">
-  <h2 id="aboutTitle">A little learning every day ❤️</h2>
-  <p id="aboutText">
-   StudyOS helps young learners practise at their own pace.
-   Learn something new, answer questions and celebrate progress.
-  </p>
+ <div class="wide">
+  <b id="progressTitle">🏆 My Progress</b>
+  <div class="progress"><div id="progressBar"></div></div>
+  <span class="muted" id="progressText">0 quizzes completed · Keep going!</span>
+ </div>
+ <div class="wide" style="background:#fff5df">
+  <b>⭐ Daily Challenge</b>
+  <p id="dailyText">Can you answer 3 questions today?</p>
+  <button class="primary" onclick="startQuiz('math')">Try a challenge</button>
  </div>
 </section>
 
-<footer>
- <p>✦ StudyOS — Learn. Play. Grow.</p>
- <p>Designed for curious minds in Kerala.</p>
- <p>Class 3 prototype · Version 0.1</p>
-</footer>
+<section id="lessons" class="hidden">
+ <h2>📚 My Lessons</h2>
+ <p class="muted">Choose a subject to practise.</p>
+ <div class="grid">
+  <div class="card">📖 <h3>English</h3><button onclick="startQuiz('english')">Start</button></div>
+  <div class="card">🌺 <h3>മലയാളം</h3><button onclick="startQuiz('malayalam')">തുടങ്ങാം</button></div>
+  <div class="card">🔢 <h3>Maths</h3><button onclick="startQuiz('math')">Start</button></div>
+  <div class="card">🌍 <h3>EVS</h3><button onclick="startQuiz('evs')">Start</button></div>
+ </div>
+</section>
+
+<section id="practice" class="hidden">
+ <h2>🎯 Practice Zone</h2>
+ <p>Choose a subject and test yourself!</p>
+ <div class="grid">
+  <div class="card">📖 English<button onclick="startQuiz('english')">Play</button></div>
+  <div class="card">🌺 Malayalam<button onclick="startQuiz('malayalam')">കളിക്കാം</button></div>
+  <div class="card">🔢 Maths<button onclick="startQuiz('math')">Play</button></div>
+  <div class="card">🌍 EVS<button onclick="startQuiz('evs')">Play</button></div>
+ </div>
+ <div id="quizArea"></div>
+</section>
+
+<section id="rewards" class="hidden">
+ <h2>⭐ My Rewards</h2>
+ <div class="wide">
+  <div style="font-size:55px">🏆</div>
+  <h2 id="stars">0 Stars</h2>
+  <p>Every correct answer earns a star. Keep learning!</p>
+ </div>
+ <div class="wide">
+  <b>Completed quizzes</b>
+  <h2 id="completed">0</h2>
+ </div>
+</section>
+
+<section id="parent" class="hidden">
+ <h2>👨‍👩‍👧 Parent Zone</h2>
+ <div class="wide">
+  <h3>Welcome, Parent!</h3>
+  <p>This is a local demo dashboard. Your child's learning activity is saved in this browser.</p>
+  <p id="parentStats">No quizzes completed yet.</p>
+  <button class="primary" onclick="showPage('home')">Back to learning</button>
+ </div>
+ <div class="wide">
+  <b>Parent account</b>
+  <p class="muted">Google sign-in and cloud-synced child profiles will be added after backend setup.</p>
+ </div>
+</section>
+
+<section id="quizPage" class="hidden">
+ <button onclick="showPage('home')" class="lang">← Home</button>
+ <div class="quiz">
+  <span class="muted" id="quizSubject">Practice</span>
+  <h2 id="question">Question</h2>
+  <div id="answers"></div>
+  <div id="feedback"></div>
+  <button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Next question →</button>
+ </div>
+</section>
+<footer>StudyOS · Learn. Play. Grow. 💜</footer>
+</main>
+
+<nav>
+ <button onclick="showPage('home')">🏠<br>Home</button>
+ <button onclick="showPage('lessons')">📚<br>Lessons</button>
+ <button onclick="showPage('practice')">🎯<br>Practice</button>
+ <button onclick="showPage('rewards')">⭐<br>Rewards</button>
+ <button onclick="showPage('parent')">👨‍👩‍👧<br>Parent</button>
+</nav>
 
 <script>
-let malayalam=false;
-
-const translations={
- heroTitle:"പഠനം ഒരു മനോഹരമായ യാത്രയാണ്! 🚀",
- heroText:"എല്ലാ ദിവസവും പുതിയ കാര്യങ്ങൾ പഠിക്കാം. പഠിക്കാം, പരിശീലിക്കാം, വളരാം.",
- startBtn:"പഠനം തുടങ്ങാം →",
- subjectTitle:"വിഷയങ്ങൾ തിരഞ്ഞെടുക്കാം 📚",
- mathTitle:"ഗണിതം",
- mathText:"സംഖ്യകളും കണക്കുകളും പഠിക്കാം.",
- englishTitle:"ഇംഗ്ലീഷ്",
- englishText:"പുതിയ വാക്കുകളും വായനയും പഠിക്കാം.",
- malTitle:"മലയാളം",
- malText:"വായിക്കാം, പഠിക്കാം, വളരാം.",
- evsTitle:"പരിസരപഠനം",
- evsText:"സസ്യങ്ങളെയും മൃഗങ്ങളെയും അറിയാം.",
- aboutTitle:"ദിവസവും കുറച്ച് പഠിക്കാം ❤️",
- aboutText:"സ്വന്തം വേഗത്തിൽ പഠിക്കാനും പരിശീലിക്കാനും StudyOS സഹായിക്കുന്നു."
+let mal=false,stars=Number(localStorage.stars||0),completed=Number(localStorage.completed||0);
+const questions={
+ english:[
+ {q:"Which word is a fruit?",a:["Apple","Chair","Book"],c:0},
+ {q:"What is the opposite of HOT?",a:["Warm","Cold","Big"],c:1},
+ {q:"Which animal says 'Moo'?",a:["Dog","Cat","Cow"],c:2}
+ ],
+ malayalam:[
+ {q:"'മരം' എന്ന വാക്കിന്റെ അർത്ഥം എന്ത്?",a:["Tree","Book","Water"],c:0},
+ {q:"'പൂവ്' എന്നതിന്റെ ഇംഗ്ലീഷ് പദം?",a:["Bird","Flower","House"],c:1},
+ {q:"മലയാളത്തിലെ ആദ്യാക്ഷരം ഏത്?",a:["അ","ക","മ"],c:0}
+ ],
+ math:[
+ {q:"What is 5 + 3?",a:["6","8","9"],c:1},
+ {q:"What is 10 - 4?",a:["5","6","7"],c:1},
+ {q:"Which number comes after 29?",a:["28","30","31"],c:1}
+ ],
+ evs:[
+ {q:"Which part of a plant absorbs water?",a:["Root","Flower","Fruit"],c:0},
+ {q:"Which planet do we live on?",a:["Mars","Earth","Venus"],c:1},
+ {q:"Which animal gives us milk?",a:["Tiger","Cow","Lion"],c:1}
+ ]
 };
-
-const english={
- heroTitle:"Learning is an adventure! 🚀",
- heroText:"Discover, practise and grow every day. Learning for Kerala school students, made simple and fun.",
- startBtn:"Start Learning →",
- subjectTitle:"Explore Your Subjects 📚",
- mathTitle:"Mathematics",
- mathText:"Numbers, patterns and fun problems.",
- englishTitle:"English",
- englishText:"Discover words and improve reading.",
- malTitle:"Malayalam",
- malText:"വായിക്കാം, പഠിക്കാം, വളരാം.",
- evsTitle:"Environmental Studies",
- evsText:"Explore plants, animals and our world.",
- aboutTitle:"A little learning every day ❤️",
- aboutText:"StudyOS helps young learners practise at their own pace. Learn something new, answer questions and celebrate progress."
-};
-
-function toggleLanguage(){
- malayalam=!malayalam;
- let data=malayalam?translations:english;
- for(let id in data){
-  document.getElementById(id).textContent=data[id];
+let current=[],qi=0,score=0,locked=false;
+function showPage(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo(0,0);updateStats();
+}
+function toggleLang(){
+ mal=!mal;
+ document.getElementById("langBtn").textContent=mal?"English":"മലയാളം";
+ document.getElementById("welcome").textContent=mal?"ഹലോ കൂട്ടുകാരാ! 👋":"Hello, Little Learner! 👋";
+ document.getElementById("welcomeText").textContent=mal?"നമുക്ക് ഒരുമിച്ച് പഠിക്കാം, കളിക്കാം!":"Your fun learning journey starts here. Learn something new every day!";
+ document.getElementById("subjectsTitle").textContent=mal?"വിഷയങ്ങൾ തിരഞ്ഞെടുക്കാം 📚":"Explore Subjects 📚";
+ document.getElementById("progressTitle").textContent=mal?"🏆 എന്റെ പുരോഗതി":"🏆 My Progress";
+}
+function startQuiz(subject){
+ current=questions[subject];qi=0;score=0;
+ document.getElementById("quizSubject").textContent=subject.toUpperCase();
+ showPage("quizPage");renderQuestion();
+}
+function renderQuestion(){
+ locked=false;
+ let q=current[qi];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextBtn").classList.add("hidden");
+ let box=document.getElementById("answers");box.innerHTML="";
+ q.a.forEach((a,i)=>{
+ let b=document.createElement("button");b.className="answer";b.textContent=a;
+ b.onclick=()=>checkAnswer(i);box.appendChild(b);
+ });
+}
+function checkAnswer(i){
+ if(locked)return;locked=true;
+ let correct=current[qi].c;
+ if(i===correct){
+ score++;stars++;localStorage.stars=stars;
+ document.getElementById("feedback").textContent="🎉 Correct! +1 Star";
+ }else{
+ document.getElementById("feedback").textContent="💜 Good try! Correct answer: "+current[qi].a[correct];
  }
- document.getElementById("langBtn").textContent=
- malayalam?"English":"മലയാളം";
- document.documentElement.lang=malayalam?"ml":"en";
+ document.getElementById("nextBtn").classList.remove("hidden");
+ updateStats();
 }
-
-function startLesson(subject){
- let names={
-  math:"Mathematics",
-  english:"English",
-  mal:"Malayalam",
-  evs:"Environmental Studies"
- };
- let mlNames={
-  math:"ഗണിതം",
-  english:"ഇംഗ്ലീഷ്",
-  mal:"മലയാളം",
-  evs:"പരിസരപഠനം"
- };
- let message=document.getElementById("message");
- message.style.display="block";
- message.textContent=malayalam?
-  mlNames[subject]+" — പഠന പ്രവർത്തനങ്ങൾ ഉടൻ വരുന്നു!":
-  names[subject]+" — Learning activities coming soon!";
- message.scrollIntoView({behavior:"smooth",block:"nearest"});
+function nextQuestion(){
+ qi++;
+ if(qi<current.length){renderQuestion();return;}
+ completed++;localStorage.completed=completed;
+ document.getElementById("question").textContent="🎉 Quiz completed!";
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("feedback").textContent="You got "+score+" out of "+current.length+" correct!";
+ document.getElementById("nextBtn").classList.add("hidden");
+ updateStats();
 }
+function updateStats(){
+ document.getElementById("stars").textContent=stars+" Stars ⭐";
+ document.getElementById("completed").textContent=completed;
+ document.getElementById("progressText").textContent=completed+" quizzes completed · Keep going!";
+ document.getElementById("progressBar").style.width=Math.min(100,completed*10)+"%";
+ document.getElementById("parentStats").textContent=completed+" quizzes completed · "+stars+" stars earned.";
+}
+updateStats();
 </script>
-
 </body>
 </html>
+
